@@ -1,5 +1,5 @@
-# test-kobuzapi-lib: tests of the kobuzapi_core library (KawusapiCC).
-# The library lives in a SIBLING repository (src-kobuzapi-lib); the documentation in doc-kobuzapi-lib.
+# test_KobuzapiLib: tests of the kobuzapi_core library (KawusapiCC).
+# The library lives in a SIBLING repository (src_KobuzapiLib); the documentation in doc_KobuzapiLib.
 # The original repository had NO tests. These are NEW tests written for the split:
 #   - the core/ sources compile and link (kobuzapi_core, plus every public header compiled on its own);
 #   - unit tests of the pure logic that needs no network, no Android and no hardware
@@ -7,31 +7,31 @@
 # NOT covered here: platform/android (JNI + Gradle need the Android SDK/NDK), live Qobuz requests.
 #
 # Needs: a C++17 compiler, system libcurl (CURL::libcurl) and TagLib 2 (find_package(taglib)),
-# and the engine submodule populated in src-kobuzapi-lib (git submodule update --init).
+# and the engine submodule populated in src_KobuzapiLib (git submodule update --init).
 #
-#   cmake -S test-kobuzapi-lib -B build -G Ninja && cmake --build build && ctest --test-dir build
+#   cmake -S test_KobuzapiLib -B build -G Ninja && cmake --build build && ctest --test-dir build
 cmake_minimum_required(VERSION 3.22.1)
 project(kawusapicc_tests LANGUAGES C CXX)
 
-set(KAWUSAPI_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-kobuzapi-lib" CACHE PATH
-    "Path of the KawusapiCC library repository (src-kobuzapi-lib)")
-set(KAWUSAPI_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-kobuzapi-lib" CACHE PATH
-    "Path of the KawusapiCC documentation repository (doc-kobuzapi-lib); informational only")
+set(KAWUSAPI_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_KobuzapiLib" CACHE PATH
+    "Path of the KawusapiCC library repository (src_KobuzapiLib)")
+set(KAWUSAPI_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_KobuzapiLib" CACHE PATH
+    "Path of the KawusapiCC documentation repository (doc_KobuzapiLib); informational only")
 get_filename_component(KAWUSAPI_SRC_DIR "${KAWUSAPI_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(KAWUSAPI_DOC_DIR "${KAWUSAPI_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 
 if(NOT EXISTS "${KAWUSAPI_SRC_DIR}/core/CMakeLists.txt")
   message(FATAL_ERROR
-    "test-kobuzapi-lib: the library (src-kobuzapi-lib) was not found at '${KAWUSAPI_SRC_DIR}'.\n"
-    "Clone/place src-kobuzapi-lib next to test-kobuzapi-lib, or pass -DKAWUSAPI_SRC_DIR=/path/to/src-kobuzapi-lib.")
+    "test_KobuzapiLib: the library (src_KobuzapiLib) was not found at '${KAWUSAPI_SRC_DIR}'.\n"
+    "Clone/place src_KobuzapiLib next to test_KobuzapiLib, or pass -DKAWUSAPI_SRC_DIR=/path/to/src_KobuzapiLib.")
 endif()
 if(NOT EXISTS "${KAWUSAPI_SRC_DIR}/engine/archive_engine/core/CMakeLists.txt")
   message(FATAL_ERROR
-    "test-kobuzapi-lib: the engine submodule is empty at '${KAWUSAPI_SRC_DIR}/engine/archive_engine'.\n"
+    "test_KobuzapiLib: the engine submodule is empty at '${KAWUSAPI_SRC_DIR}/engine/archive_engine'.\n"
     "Run: git -C ${KAWUSAPI_SRC_DIR} submodule update --init")
 endif()
 if(NOT EXISTS "${KAWUSAPI_DOC_DIR}/README.md")
-  message(STATUS "test-kobuzapi-lib: doc-kobuzapi-lib not found at '${KAWUSAPI_DOC_DIR}' (no test needs it).")
+  message(STATUS "test_KobuzapiLib: doc_KobuzapiLib not found at '${KAWUSAPI_DOC_DIR}' (no test needs it).")
 endif()
 
 # The tests rely on assert()-style checks of their own (tests/check.hh) but default to Debug like the other splits.
@@ -41,7 +41,7 @@ endif()
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# core/ expects the consumer to provide CURL::libcurl and a `tag` target (see src-kobuzapi-lib/core/CMakeLists.txt).
+# core/ expects the consumer to provide CURL::libcurl and a `tag` target (see src_KobuzapiLib/core/CMakeLists.txt).
 # Here: the system libcurl and the system TagLib (its imported target TagLib::tag is wrapped as `tag`).
 find_package(CURL REQUIRED)
 find_package(taglib CONFIG REQUIRED)
